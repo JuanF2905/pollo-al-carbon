@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pollo al Carbón | Sazón Criolla, Sazón que Enamora</title>
+  <link rel="icon" type="image/png" href="Logo de Pollo al Carbón Criollo.png?v=2" />
+  <link rel="shortcut icon" type="image/png" href="Logo de Pollo al Carbón Criollo.png?v=2" />
+  <link id="dynamic-favicon" rel="icon" type="image/png" href="Logo de Pollo al Carbón Criollo.png" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Kaushan+Script&family=Lobster&family=Montserrat:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- Estilos propios -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ================= HEADER ESCRITORIO ================= -->
+  <header class="desktop-header">
+    <a href="#inicio" class="logo-curve-wrap" aria-label="Inicio Pollo al Carbón">
+      <div class="logo-curve-bg"></div>
+      <img
+        src="Logo de Pollo al Carbón Criollo.png"
+        alt="Pollo al Carbón - Sazón Criolla, Sazón que Enamora"
+        class="brand-logo-img js-brand-logo"
+      />
+    </a>
+
+    <nav class="desktop-nav">
+      <a href="#inicio" class="nav-link active"><i class="fa-solid fa-house"></i> Inicio</a>
+      <a href="#menu" class="nav-link"><i class="fa-solid fa-utensils"></i> Menú</a>
+      <button type="button" class="nav-link" onclick="openCart()">
+        <i class="fa-solid fa-cart-shopping"></i> Pedidos
+        <span class="nav-cart-badge js-cart-count">0</span>
+      </button>
+      <button type="button" class="nav-link" onclick="openContactModal()"><i class="fa-solid fa-envelope"></i> Contacto</button>
+      <a
+        href="https://wa.me/18295694764?text=Hola!%20Quiero%20hacer%20un%20pedido%20de%20Pollo%20al%20Carb%C3%B3n%20para%20Navidad."
+        target="_blank"
+        rel="noopener"
+        class="btn-wa-header"
+      >
+        <i class="fa-brands fa-whatsapp"></i>
+        <span>Pide por<br />WhatsApp</span>
+      </a>
+    </nav>
+  </header>
+
+  <!-- ================= HEADER MÓVIL ================= -->
+  <header class="mobile-header">
+    <button type="button" class="mobile-icon-btn" onclick="openMobileMenu()" aria-label="Abrir menú">
+      <i class="fa-solid fa-bars"></i>
+    </button>
+
+    <a href="#inicio" aria-label="Inicio Pollo al Carbón">
+      <img
+        src="Logo de Pollo al Carbón Criollo.png"
+        alt="Pollo al Carbón"
+        class="mobile-logo-img js-brand-logo"
+      />
+    </a>
+
+    <button type="button" class="mobile-icon-btn" onclick="openCart()" aria-label="Ver pedidos">
+      <i class="fa-solid fa-cart-shopping"></i>
+      <span class="mobile-cart-badge js-cart-count">0</span>
+    </button>
+  </header>
+
+  <!-- ================= HERO NAVIDEÑO ================= -->
+  <section id="inicio" class="hero">
+    <svg class="pine-decor pine-left" viewBox="0 0 160 360" fill="none">
+      <path d="M0 0 C55 40 30 130 60 220 C20 270 40 320 0 360 Z" fill="#0d4a1e" opacity="0.85" />
+      <circle cx="42" cy="145" r="24" fill="url(#ballRed)" />
+      <circle cx="34" cy="138" r="6" fill="#fff" opacity="0.45" />
+      <circle cx="24" cy="70" r="12" fill="url(#ballGold)" />
+      <circle cx="52" cy="240" r="10" fill="url(#ballGold)" />
+      <defs>
+        <radialGradient id="ballRed" cx="35%" cy="30%" r="70%">
+          <stop offset="0%" stop-color="#ff5252" />
+          <stop offset="65%" stop-color="#b80000" />
+          <stop offset="100%" stop-color="#4d0000" />
+        </radialGradient>
+        <radialGradient id="ballGold" cx="35%" cy="30%" r="70%">
+          <stop offset="0%" stop-color="#fff5a0" />
+          <stop offset="70%" stop-color="#e39c00" />
+          <stop offset="100%" stop-color="#7a4c00" />
+        </radialGradient>
+      </defs>
+    </svg>
+
+    <div class="hero-grid">
+      <div class="hero-text">
+        <p class="hero-kicker">Estamos vendiendo</p>
+
+        <div class="hero-title-gold">
+          <svg class="rays-left" viewBox="0 0 50 60">
+            <path d="M46 16 L12 4" stroke="#ffcf24" stroke-width="5.5" stroke-linecap="round" />
+            <path d="M44 30 L4 30" stroke="#ffcf24" stroke-width="5.5" stroke-linecap="round" />
+            <path d="M46 44 L14 56" stroke="#ffcf24" stroke-width="5.5" stroke-linecap="round" />
+          </svg>
+          Pollo
+          <svg class="rays-right" viewBox="0 0 50 60">
+            <path d="M46 16 L12 4" stroke="#ffcf24" stroke-width="5.5" stroke-linecap="round" />
+            <path d="M44 30 L4 30" stroke="#ffcf24" stroke-width="5.5" stroke-linecap="round" />
+            <path d="M46 44 L14 56" stroke="#ffcf24" stroke-width="5.5" stroke-linecap="round" />
+          </svg>
+        </div>
+
+        <h1 class="hero-title-white">al Carbón</h1>
+
+        <div class="ribbon-date">este 24 &amp; 31 de Diciembre</div>
+
+        <p class="hero-tagline">Sazón Criolla, Sazón que Enamora</p>
+      </div>
+
+      <div class="hero-visual">
+        <img
+          src="hero-pollo.jpeg"
+          alt="Pollo al Carbón recién asado a la parrilla"
+          class="hero-chicken-plate"
+        />
+
+        <div class="price-sticker">
+          <svg viewBox="0 0 180 180">
+            <polygon
+              fill="#d60000"
+              stroke="#ffffff"
+              stroke-width="4"
+              points="90,4 104,18 122,9 130,27 150,24 152,44 171,48 166,67 180,78 169,95 178,112 162,124 165,144 146,149 143,168 123,166 114,180 96,172 82,180 68,167 48,171 42,152 22,150 23,130 6,120 14,102 2,86 16,72 10,53 28,46 28,26 48,26 56,8 75,16"
+            />
+          </svg>
+          <div class="price-sticker-text">
+            <span class="price-sticker-top">de 500</span>
+            <span class="price-sticker-bottom">en adelante</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Botón verde WhatsApp versión móvil -->
+  <div class="mobile-wa-bar">
+    <a
+      href="https://wa.me/18295694764?text=Hola!%20Quiero%20pedir%20Pollo%20al%20Carb%C3%B3n%20para%20Navidad."
+      target="_blank"
+      rel="noopener"
+      class="btn-wa-green"
+    >
+      <i class="fa-brands fa-whatsapp wa-icon-lg"></i>
+      <span>Pide por WhatsApp</span>
+      <i class="fa-solid fa-chevron-right wa-icon-sm"></i>
+    </a>
+  </div>
+
+  <!-- ================= FRANJA DE BENEFICIOS (ESCRITORIO) ================= -->
+  <section class="benefits-strip">
+    <div class="benefits-grid">
+      <div class="benefit-item">
+        <i class="fa-solid fa-motorcycle benefit-icon"></i>
+        <div class="benefit-label">Delivery<br />a Domicilio</div>
+      </div>
+      <div class="benefit-item">
+        <i class="fa-solid fa-shield-halved benefit-icon gold"></i>
+        <div class="benefit-label">Compra<br />Segura</div>
+      </div>
+      <div class="benefit-item">
+        <svg class="benefit-svg-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M18.5 6.5c-.2 0-.5 0-.7.1A4.5 4.5 0 0 0 12 3a4.5 4.5 0 0 0-5.8 3.6c-.2-.1-.5-.1-.7-.1A3.5 3.5 0 0 0 2 10c0 1.8 1.3 3.2 3 3.4V19a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5.6c1.7-.2 3-1.6 3-3.4a3.5 3.5 0 0 0-3.5-3.5zM17 19H7v-2h10v2z"/>
+        </svg>
+        <div class="benefit-label">Calidad<br />Garantizada</div>
+      </div>
+      <div class="benefit-item">
+        <i class="fa-regular fa-clock benefit-icon"></i>
+        <div class="benefit-label">Atención<br />Rápida</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= NUESTROS POLLOS ================= -->
+  <section id="menu" class="menu-section">
+    <div class="menu-header">
+      <span class="menu-mobile-line"></span>
+      <svg width="36" height="32" viewBox="0 0 40 34">
+        <path d="M36 8 L8 2" stroke="#ff9d00" stroke-width="4.5" stroke-linecap="round" />
+        <path d="M34 18 L4 18" stroke="#ff9d00" stroke-width="4.5" stroke-linecap="round" />
+        <path d="M36 28 L12 32" stroke="#ff9d00" stroke-width="4.5" stroke-linecap="round" />
+      </svg>
+
+      <h2 class="menu-title-pill">Nuestros Pollos</h2>
+
+      <svg width="36" height="32" viewBox="0 0 40 34" class="flip-x">
+        <path d="M36 8 L8 2" stroke="#ff9d00" stroke-width="4.5" stroke-linecap="round" />
+        <path d="M34 18 L4 18" stroke="#ff9d00" stroke-width="4.5" stroke-linecap="round" />
+        <path d="M36 28 L12 32" stroke="#ff9d00" stroke-width="4.5" stroke-linecap="round" />
+      </svg>
+      <span class="menu-mobile-line right"></span>
+    </div>
+
+    <div class="menu-grid">
+      <article class="menu-card">
+        <div>
+          <div class="menu-card-img-wrap">
+            <img src="pollo-al-carbon.jpeg" alt="1 Pollo al Carbón" class="menu-card-img" />
+          </div>
+          <h3 class="menu-card-title">1 Pollo al Carbón</h3>
+          <p class="menu-card-sub">Sazón Criolla Tradicional</p>
+          <p class="menu-card-price">RD$ 500</p>
+        </div>
+        <button type="button" class="btn-ver-mas" onclick="addToCart('p1', '1 Pollo al Carbón', 500)">
+          <i class="fa-solid fa-cart-plus"></i> Agregar
+        </button>
+      </article>
+
+      <article class="menu-card">
+        <div>
+          <div class="menu-card-img-wrap">
+            <img src="hero-pollo.jpeg" alt="Pollo al Carbón Grande" class="menu-card-img" />
+          </div>
+          <h3 class="menu-card-title">Pollo Grande</h3>
+          <p class="menu-card-sub">Asado Lento al Carbón</p>
+          <p class="menu-card-price">RD$ 600</p>
+        </div>
+        <button type="button" class="btn-ver-mas" onclick="addToCart('p2', 'Pollo al Carbón Grande', 600)">
+          <i class="fa-solid fa-cart-plus"></i> Agregar
+        </button>
+      </article>
+
+      <article class="menu-card">
+        <div>
+          <div class="menu-card-img-wrap">
+            <img src="combo-familiar.jpeg" alt="2 Pollos al Carbón" class="menu-card-img" />
+          </div>
+          <h3 class="menu-card-title">2 Pollos al Carbón</h3>
+          <p class="menu-card-sub">Ideal para Compartir</p>
+          <p class="menu-card-price">RD$ 950</p>
+        </div>
+        <button type="button" class="btn-ver-mas" onclick="addToCart('p3', '2 Pollos al Carbón', 950)">
+          <i class="fa-solid fa-cart-plus"></i> Agregar
+        </button>
+      </article>
+
+      <article class="menu-card">
+        <div>
+          <div class="menu-card-img-wrap">
+            <img src="acompanamientos.jpeg" alt="3 Pollos al Carbón" class="menu-card-img" />
+          </div>
+          <h3 class="menu-card-title">3 Pollos al Carbón</h3>
+          <p class="menu-card-sub">Para Toda la Familia</p>
+          <p class="menu-card-price">RD$ 1,400</p>
+        </div>
+        <button type="button" class="btn-ver-mas" onclick="addToCart('p4', '3 Pollos al Carbón', 1400)">
+          <i class="fa-solid fa-cart-plus"></i> Agregar
+        </button>
+      </article>
+    </div>
+  </section>
+
+  <!-- ================= BANNER FELIZ NAVIDAD ================= -->
+  <section class="christmas-banner">
+    <div class="banner-inner">
+      <div class="banner-greeting">
+        <h2>Feliz Navidad</h2>
+        <p>y un Próspero Año Nuevo</p>
+      </div>
+
+      <div class="banner-cta-wrap">
+        <a
+          href="https://wa.me/18295694764?text=Hola!%20Feliz%20Navidad!%20Quiero%20hacer%20mi%20pedido%20de%20Pollo%20al%20Carb%C3%B3n."
+          target="_blank"
+          rel="noopener"
+          class="btn-banner-wa"
+        >
+          <i class="fa-brands fa-whatsapp"></i>
+          <span>Haz tu Pedido Ahora</span>
+        </a>
+        <i class="fa-solid fa-hand-pointer pointer-hand"></i>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER ================= -->
+  <footer id="contacto" class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-item">
+        <i class="fa-solid fa-phone"></i>
+        <span>
+          <a href="tel:8295694764" class="footer-phone-link">(829) 569-4764</a>
+          &nbsp;|&nbsp;
+          <a href="tel:8296538207" class="footer-phone-link">(829) 653-8207</a>
+        </span>
+      </div>
+
+      <div class="footer-item">
+        <i class="fa-solid fa-location-dot"></i>
+        <span>Santo Domingo, RD</span>
+      </div>
+
+      <div class="social-links">
+        <a href="#" class="social-btn social-fb" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="#" class="social-btn social-ig" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#" class="social-btn social-yt" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= BARRA INFERIOR MÓVIL ================= -->
+  <nav class="mobile-bottom-nav">
+    <a href="#inicio" class="bottom-nav-item active" onclick="setMobileTab(this)">
+      <i class="fa-solid fa-house"></i>
+      <span>Inicio</span>
+    </a>
+    <a href="#menu" class="bottom-nav-item" onclick="setMobileTab(this)">
+      <i class="fa-solid fa-utensils"></i>
+      <span>Menú</span>
+    </a>
+    <button type="button" class="bottom-nav-item" onclick="openCart()">
+      <i class="fa-solid fa-cart-shopping"></i>
+      <span>Pedidos</span>
+    </button>
+    <button type="button" class="bottom-nav-item" onclick="openContactModal()">
+      <i class="fa-solid fa-phone"></i>
+      <span>Contacto</span>
+    </button>
+  </nav>
+
+  <!-- ================= MODAL DE CONTACTO ================= -->
+  <div id="contactModal" class="modal-backdrop" onclick="closeBackdrop(event, 'contactModal')">
+    <div class="modal-box">
+      <button type="button" class="modal-close" onclick="closeModal('contactModal')"><i class="fa-solid fa-xmark"></i></button>
+      <h3 class="modal-title">Contáctanos</h3>
+      <p class="modal-subtitle">Reserva con tiempo tu Pollo al Carbón para el 24 y 31 de Diciembre.</p>
+
+      <div class="dish-list">
+        <div class="dish-row">
+          <div class="dish-info">
+            <h4><i class="fa-brands fa-whatsapp icon-wa"></i> WhatsApp Pedidos</h4>
+            <p>(829) 569-4764</p>
+          </div>
+          <a href="https://wa.me/18295694764" target="_blank" rel="noopener" class="btn-add-item btn-link">Escribir</a>
+        </div>
+        <div class="dish-row">
+          <div class="dish-info">
+            <h4><i class="fa-solid fa-phone icon-gold"></i> Teléfono Alterno</h4>
+            <p>(829) 653-8207</p>
+          </div>
+          <a href="tel:8296538207" class="btn-add-item btn-link">Llamar</a>
+        </div>
+        <div class="dish-row">
+          <div class="dish-info">
+            <h4><i class="fa-solid fa-location-dot icon-red"></i> Ubicación</h4>
+            <p>Santo Domingo, República Dominicana — Delivery disponible</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= DRAWER DEL CARRITO ================= -->
+  <div id="cartDrawer" class="cart-drawer-backdrop" onclick="closeBackdrop(event, 'cartDrawer')">
+    <div class="cart-drawer">
+      <div class="cart-drawer-header">
+        <h3 class="modal-title cart-drawer-title">Tu Pedido</h3>
+        <button type="button" class="modal-close modal-close-static" onclick="closeCart()"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+
+      <div id="cartItemsContainer" class="cart-items"></div>
+
+      <div class="cart-checkout-form">
+        <input id="orderName" type="text" class="cart-form-field" placeholder="Tu nombre completo *" />
+        <input id="orderPhone" type="tel" class="cart-form-field" placeholder="Tu teléfono / WhatsApp *" />
+        <select id="orderDate" class="cart-form-field">
+          <option value="24 de Diciembre (Nochebuena)">Entrega: 24 de Diciembre (Nochebuena)</option>
+          <option value="31 de Diciembre (Fin de Año)">Entrega: 31 de Diciembre (Fin de Año)</option>
+          <option value="Pedido para Hoy">Entrega: Pedido para Hoy</option>
+        </select>
+        <select id="orderPayment" class="cart-form-field">
+          <option value="Efectivo">Pago: Efectivo contra entrega</option>
+          <option value="Transferencia Banreservas">Pago: Transferencia Banreservas</option>
+          <option value="Transferencia Banco Popular">Pago: Transferencia Banco Popular</option>
+          <option value="Transferencia Banco BHD">Pago: Transferencia Banco BHD</option>
+          <option value="Qik / MIO Banreservas">Pago: Qik / MIO Banreservas</option>
+        </select>
+        <input id="orderAddress" type="text" class="cart-form-field" placeholder="Sector / Dirección en Santo Domingo..." />
+
+        <div class="cart-total-row">
+          <span>Total:</span>
+          <span id="cartTotalText" class="text-gold">RD$ 0</span>
+        </div>
+
+        <button type="button" class="btn-wa-green btn-checkout-wa" onclick="checkoutWhatsApp()">
+          <i class="fa-brands fa-whatsapp"></i> Enviar Pedido por WhatsApp
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= DRAWER MÓVIL HAMBURGUESA ================= -->
+  <div id="mobileDrawer" class="mobile-drawer" onclick="closeBackdrop(event, 'mobileDrawer')">
+    <div class="mobile-drawer-panel">
+      <div class="mobile-drawer-header">
+        <span class="mobile-drawer-brand">Pollo al Carbón</span>
+        <button type="button" class="mobile-icon-btn" onclick="closeMobileMenu()"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <a href="#inicio" class="nav-link" onclick="closeMobileMenu()"><i class="fa-solid fa-house"></i> Inicio</a>
+      <a href="#menu" class="nav-link" onclick="closeMobileMenu()"><i class="fa-solid fa-utensils"></i> Nuestros Pollos</a>
+      <button type="button" class="nav-link" onclick="closeMobileMenu(); openCart();"><i class="fa-solid fa-cart-shopping"></i> Mis Pedidos</button>
+      <button type="button" class="nav-link" onclick="closeMobileMenu(); openContactModal();"><i class="fa-solid fa-phone"></i> Contacto</button>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast">Agregado al pedido</div>
+
+  <!-- Firebase + Configuración + Lógica de la Tienda -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="firebase-config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

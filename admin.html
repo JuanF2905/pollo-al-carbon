@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panel de Administración | Pollo al Carbón</title>
+  <link rel="icon" type="image/png" href="Logo de Pollo al Carbón Criollo.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lobster&family=Montserrat:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+
+  <!-- ================= LOGIN CON FIREBASE AUTHENTICATION ================= -->
+  <div id="loginOverlay" class="login-overlay">
+    <div class="login-card">
+      <img src="Logo de Pollo al Carbón Criollo.png" alt="Logo Pollo al Carbón" class="login-logo" />
+      <h1>Panel Administrativo</h1>
+      <p>Inicia sesión con tu cuenta de administrador.</p>
+
+      <form id="loginForm" onsubmit="handleLogin(event)">
+        <input id="emailInput" type="email" placeholder="Correo electrónico" autocomplete="username" required />
+        <input id="passwordInput" type="password" placeholder="Contraseña" autocomplete="current-password" required />
+        <button id="loginBtn" type="submit" class="btn-primary btn-full">
+          <i class="fa-solid fa-right-to-bracket"></i> Iniciar Sesión
+        </button>
+      </form>
+
+      <p id="loginError" class="login-error"></p>
+      <a href="index.html" class="back-store-link"><i class="fa-solid fa-arrow-left"></i> Volver a la tienda</a>
+    </div>
+  </div>
+
+  <!-- ================= PANEL PRINCIPAL ================= -->
+  <div id="adminApp" class="admin-app hidden">
+    <header class="admin-header">
+      <div class="admin-brand">
+        <img src="Logo de Pollo al Carbón Criollo.png" alt="Logo" class="admin-logo" />
+        <div>
+          <h2>Pollo al Carbón</h2>
+          <span class="live-badge">
+            <span class="live-dot"></span>
+            <span id="adminUserEmail">Conectado</span>
+          </span>
+        </div>
+      </div>
+
+      <div class="admin-header-actions">
+        <button type="button" class="btn-primary" onclick="openManualModal()">
+          <i class="fa-solid fa-plus"></i> Pedido Manual
+        </button>
+        <button type="button" class="btn-outline" onclick="exportCSV()">
+          <i class="fa-solid fa-file-excel"></i> Exportar CSV
+        </button>
+        <a href="index.html" target="_blank" class="btn-outline">
+          <i class="fa-solid fa-store"></i> Ver Tienda
+        </a>
+        <button type="button" class="btn-icon-danger" onclick="logoutAdmin()" title="Cerrar sesión">
+          <i class="fa-solid fa-right-from-bracket"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- NAVEGACIÓN DE LAS 3 SECCIONES -->
+    <nav class="admin-main-nav">
+      <button type="button" class="main-nav-btn active" onclick="switchAdminTab('pedidos', this)">
+        <i class="fa-solid fa-clipboard-list"></i> Listado de Pedidos
+        <span id="navPendingBadge" class="nav-pill-count">0</span>
+      </button>
+      <button type="button" class="main-nav-btn" onclick="switchAdminTab('agregar', this)">
+        <i class="fa-solid fa-circle-plus"></i> Agregar Productos
+      </button>
+      <button type="button" class="main-nav-btn" onclick="switchAdminTab('precios', this)">
+        <i class="fa-solid fa-tags"></i> Cambiar Precios
+      </button>
+    </nav>
+
+    <main class="admin-main">
+
+      <!-- ================= SECCIÓN 1: LISTADO DE PEDIDOS ================= -->
+      <section id="panel-pedidos" class="admin-tab-panel">
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-icon kpi-red"><i class="fa-solid fa-receipt"></i></div>
+            <div>
+              <span class="kpi-label">Pedidos Totales</span>
+              <strong id="kpiTotalOrders" class="kpi-value">0</strong>
+              <small id="kpiPendingSub" class="kpi-sub">0 pendientes</small>
+            </div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-icon kpi-gold"><i class="fa-solid fa-drumstick-bite"></i></div>
+            <div>
+              <span class="kpi-label">Pollos por Asar</span>
+              <strong id="kpiChickensToCook" class="kpi-value">0</strong>
+              <small class="kpi-sub">En pedidos activos</small>
+            </div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-icon kpi-orange"><i class="fa-solid fa-fire-burner"></i></div>
+            <div>
+              <span class="kpi-label">En Parrilla / Camino</span>
+              <strong id="kpiInProgress" class="kpi-value">0</strong>
+              <small class="kpi-sub">En proceso ahora</small>
+            </div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-icon kpi-green"><i class="fa-solid fa-sack-dollar"></i></div>
+            <div>
+              <span class="kpi-label">Ventas Totales</span>
+              <strong id="kpiTotalRevenue" class="kpi-value">RD$ 0</strong>
+              <small class="kpi-sub">Sin cancelados</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <div class="search-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input id="searchInput" type="text" placeholder="Buscar por #código, nombre, teléfono o sector..." oninput="renderOrders()" />
+          </div>
+
+          <select id="dateFilter" class="filter-select" onchange="renderOrders()">
+            <option value="Todos">Todas las fechas</option>
+            <option value="24 de Diciembre (Nochebuena)">24 de Diciembre (Nochebuena)</option>
+            <option value="31 de Diciembre (Fin de Año)">31 de Diciembre (Fin de Año)</option>
+            <option value="Pedido para Hoy">Pedido para Hoy</option>
+          </select>
+        </div>
+
+        <div class="status-tabs" id="statusTabs">
+          <button type="button" class="status-tab active" onclick="setStatusFilter('Todos', this)">Todos</button>
+          <button type="button" class="status-tab" onclick="setStatusFilter('Pendiente', this)">Pendientes</button>
+          <button type="button" class="status-tab" onclick="setStatusFilter('En parrilla', this)">En parrilla</button>
+          <button type="button" class="status-tab" onclick="setStatusFilter('En camino', this)">En camino</button>
+          <button type="button" class="status-tab" onclick="setStatusFilter('Entregado', this)">Entregados</button>
+          <button type="button" class="status-tab" onclick="setStatusFilter('Cancelado', this)">Cancelados</button>
+        </div>
+
+        <div id="ordersContainer" class="orders-grid"></div>
+      </section>
+
+      <!-- ================= SECCIÓN 2: AGREGAR PRODUCTOS ================= -->
+      <section id="panel-agregar" class="admin-tab-panel hidden">
+        <div class="section-card">
+          <div class="section-card-header">
+            <div>
+              <h3><i class="fa-solid fa-circle-plus"></i> Agregar Nuevo Producto</h3>
+              <p>Aparecerá al instante en la tienda para que tus clientes puedan pedirlo.</p>
+            </div>
+          </div>
+
+          <form id="addProductForm" class="product-form" onsubmit="handleAddProduct(event)">
+            <div class="product-form-grid">
+              <div>
+                <div class="form-group">
+                  <label for="prodName">Nombre del producto *</label>
+                  <input id="prodName" type="text" placeholder="Ej. Pollo al Carbón Familiar" required />
+                </div>
+
+                <div class="form-group">
+                  <label for="prodSubtitle">Descripción corta *</label>
+                  <input id="prodSubtitle" type="text" placeholder="Ej. Sazón Criolla Tradicional" required />
+                </div>
+
+                <div class="form-grid">
+                  <div class="form-group">
+                    <label for="prodPrice">Precio (RD$) *</label>
+                    <input id="prodPrice" type="number" min="1" step="1" placeholder="500" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="prodChickens">Cantidad de pollos</label>
+                    <input id="prodChickens" type="number" min="1" value="1" required />
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="prodImageFile">Subir foto desde tu dispositivo (PNG, JPG, WEBP)</label>
+                  <input id="prodImageFile" type="file" accept="image/png,image/jpeg,image/webp" onchange="previewUploadedImage(event)" />
+                </div>
+
+                <div class="form-group">
+                  <label for="prodImageUrl">O escribir nombre de archivo / URL de imagen</label>
+                  <input id="prodImageUrl" type="text" placeholder="Ej. pollo-al-carbon.jpeg o https://..." oninput="previewUrlImage(this.value)" />
+                </div>
+              </div>
+
+              <div class="image-preview-panel">
+                <span class="preview-label">Vista previa en la tienda</span>
+                <div class="preview-card-mock">
+                  <img id="prodPreviewImg" src="pollo-al-carbon.jpeg" alt="Vista previa" />
+                  <h4 id="previewTitle">Nombre del producto</h4>
+                  <p id="previewSub">Descripción corta</p>
+                  <strong id="previewPrice">RD$ 0</strong>
+                </div>
+              </div>
+            </div>
+
+            <button id="saveProductBtn" type="submit" class="btn-primary btn-full">
+              <i class="fa-solid fa-floppy-disk"></i> Publicar Producto en la Tienda
+            </button>
+          </form>
+        </div>
+      </section>
+
+      <!-- ================= SECCIÓN 3: CAMBIAR PRECIOS ================= -->
+      <section id="panel-precios" class="admin-tab-panel hidden">
+        <div class="section-card">
+          <div class="section-card-header">
+            <div>
+              <h3><i class="fa-solid fa-tags"></i> Gestión de Precios y Catálogo</h3>
+              <p>Edita cualquier precio en RD$ y guárdalo para actualizar la tienda en tiempo real.</p>
+            </div>
+            <button type="button" class="btn-outline" onclick="seedDefaultProducts(true)">
+              <i class="fa-solid fa-rotate"></i> Cargar 4 Pollos Base
+            </button>
+          </div>
+
+          <div id="pricesContainer" class="prices-list"></div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ================= MODAL PEDIDO MANUAL ================= -->
+  <div id="manualOrderModal" class="modal-backdrop" onclick="closeModalBackdrop(event)">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3><i class="fa-solid fa-phone-volume"></i> Registrar Pedido Manual</h3>
+        <button type="button" class="modal-close" onclick="closeManualModal()"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+
+      <form id="manualOrderForm" onsubmit="saveManualOrder(event)">
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Nombre del cliente *</label>
+            <input id="mName" type="text" placeholder="Ej. Carlos Méndez" required />
+          </div>
+          <div class="form-group">
+            <label>Teléfono / WhatsApp *</label>
+            <input id="mPhone" type="tel" placeholder="829-000-0000" required />
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Fecha de entrega</label>
+            <select id="mDate">
+              <option value="24 de Diciembre (Nochebuena)">24 de Diciembre (Nochebuena)</option>
+              <option value="31 de Diciembre (Fin de Año)">31 de Diciembre (Fin de Año)</option>
+              <option value="Pedido para Hoy">Pedido para Hoy</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Método de pago</label>
+            <select id="mPayment">
+              <option value="Efectivo">Efectivo</option>
+              <option value="Transferencia Banreservas">Transferencia Banreservas</option>
+              <option value="Transferencia Banco Popular">Transferencia Banco Popular</option>
+              <option value="Transferencia Banco BHD">Transferencia Banco BHD</option>
+              <option value="Qik / MIO Banreservas">Qik / MIO Banreservas</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Dirección / Sector</label>
+          <input id="mAddress" type="text" placeholder="Ej. Los Mina, Calle Principal #12" />
+        </div>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Producto</label>
+            <select id="mProduct"></select>
+          </div>
+          <div class="form-group">
+            <label>Cantidad</label>
+            <input id="mQty" type="number" min="1" value="1" required />
+          </div>
+        </div>
+
+        <button type="submit" class="btn-primary btn-full">
+          <i class="fa-solid fa-check"></i> Guardar Pedido
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="adminToast" class="toast"></div>
+
+  <!-- Firebase App + Auth + Firestore -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="firebase-config.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
