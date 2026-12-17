@@ -553,6 +553,7 @@ function closeModalBackdrop(e) {
 }
 
 async function saveManualOrder(e) {
+    address: document.getElementById("mAddress").value.trim() || "Santiago de los Caballeros",
   e.preventDefault();
   if (!db) return;
 
@@ -563,6 +564,7 @@ async function saveManualOrder(e) {
   const qty = Math.max(1, parseInt(document.getElementById("mQty").value, 10) || 1);
   const price = Number(prod.price);
   const orderId = "PC-" + String(Date.now()).slice(-5);
+
 
   const newOrder = {
     id: orderId,
